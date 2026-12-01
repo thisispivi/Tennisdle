@@ -1,9 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./logos/logo_dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./logos/logo_light.png">
-    <img alt="Tennisdle logo" src="./logos/logo_dark.png" height="75">
-  </picture>
+  <img alt="Tennisdle banner" src="./logos/readme-banner.png" width="100%">
 </div>
 
 # [Tennisdle](https://tennisdle.pivi.dev/)
