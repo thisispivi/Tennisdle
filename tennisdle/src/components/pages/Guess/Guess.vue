@@ -86,14 +86,14 @@ const winningStreak = computed(() =>
           :already-attempted="game.attempts"
         />
         <AttemptHeader :is-atp="isAtp" />
-        <div class="attempt__content__items">
+        <TransitionGroup tag="div" name="attempt" :duration="240" class="attempt__content__items">
           <Attempt
             v-for="attempt in attempts"
             :key="attempt.player"
             :player-to-guess="playerToGuess"
             :compare-player="attempt"
           />
-        </div>
+        </TransitionGroup>
       </div>
     </Base>
   </div>

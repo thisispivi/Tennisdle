@@ -155,4 +155,14 @@ const hasNotTriangularIcon = computed(() => {
     width: 2.75rem;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .attempt-enter-active .diff-pill {
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
+  }
+
+  .attempt-enter-from .diff-pill {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
 </style>
