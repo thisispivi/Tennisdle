@@ -115,6 +115,22 @@ GitHub Pages serves it at the custom domain in `tennisdle/public/CNAME`.
         └── styles/                 Sass styles
 ```
 
+## Credits
+
+- Player data is scraped from [Wikipedia](https://www.wikipedia.org/), licensed
+  under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Player photos are loaded from Wikimedia Commons and other sites. Each photo
+  remains the property of its author and keeps its original license.
+- Country flags are served by [Flags API](https://flagsapi.com/).
+- The font is [Lexend](https://fonts.google.com/specimen/Lexend), served by
+  Google Fonts under the [SIL Open Font License](https://openfontlicense.org/).
+- The confetti comes from
+  [vue-confetti-explosion](https://github.com/valgeirb/vue-confetti-explosion)
+  (MIT).
+- The ATP, WTA, Grand Slam, Olympic, and Finals names and logos are trademarks
+  of their owners. This project is independent and is not affiliated with or
+  endorsed by any of them.
+
 ## License
 
 [MIT](./LICENSE)
