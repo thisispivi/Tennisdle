@@ -1,32 +1,19 @@
-# Tennisdle DB Generator • ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
+# Tennisdle DB Generator
+
+![Python](https://img.shields.io/badge/python-3670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Requests](https://img.shields.io/badge/requests-3776AB.svg?style=for-the-badge&logo=python&logoColor=white) ![Beautiful Soup](https://img.shields.io/badge/beautiful_soup-3776AB.svg?style=for-the-badge&logo=python&logoColor=white)
 
 The Tennisdle DB Generator is a Python script that scrapes player data from Wikipedia and generates JSON files for ATP and WTA tour players, which can be used for the Tennisdle game. This data includes player information like career titles, rankings, and images. The script also generates a JSON file with a daily schedule of players for the Tennisdle game.
 
-## Table of Contents
-
-- [Tennisdle DB Generator](#tennisdle-db-generator-----python--https---imgshieldsio-badge-python-3670a0-style-for-the-badge-logo-python-logocolor-ffdd54-)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Output](#output)
-    - [1. ATP players](#1-atp-players)
-    - [2. WTA players](#2-wta-players)
-    - [3. Player schedule](#3-player-schedule)
-
 ## Installation
 
-1. Clone the repository:
+From the repository root:
 
-2. Navigate to the repository folder:
-
-   ```sh
-   cd tennisdle-db-generator
-   ```
-
-3. Install the required dependencies:
-
-   ```sh
-   pip install -r requirements.txt
-   ```
+```sh
+cd scripts/tennisdle-db-generator
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
 ## Usage
 
@@ -36,7 +23,8 @@ The Tennisdle DB Generator is a Python script that scrapes player data from Wiki
    python main.py
    ```
 
-2. The script will scrape data and generate the following files in the output folder:
+2. The script scrapes Wikipedia, drops players that fail the filters in
+   `scripts/filter.py`, and writes these files to the `output` folder:
    - `atp_players.json`
    - `wta_players.json`
    - `player_schedule.json`
@@ -49,27 +37,27 @@ The script will generate three files in the `output` folder:
 
 `atp_players.json`: Contains data for ATP players. An example row:
 
-     ```json
-     {
-       "player": "Jannik Sinner",
-       "country": "Italy",
-       "birthDate": 997920000000,
-       "height": 1.92,
-       "yearTurnedPro": 2018,
-       "yearRetired": null,
-       "isRightHanded": true,
-       "isTwoHandedBackhand": true,
-       "careerTitles": 19,
-       "highestRanking": 1,
-       "noAusOpenTitles": 2,
-       "noFrenchOpenTitles": 0,
-       "noWimbledonTitles": 0,
-       "noUSOpenTitles": 1,
-       "noTourFinalsTitles": 1,
-       "noOlympicTitles": 0,
-       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Jannik_Sinner_%282024_US_Open%29_04_%28cropped%29.jpg/200px-Jannik_Sinner_%282024_US_Open%29_04_%28cropped%29.jpg"
-     }
-     ```
+```json
+{
+  "player": "Jannik Sinner",
+  "country": "Italy",
+  "birthDate": 997920000000,
+  "height": 1.92,
+  "yearTurnedPro": 2018,
+  "yearRetired": null,
+  "isRightHanded": true,
+  "isTwoHandedBackhand": true,
+  "careerTitles": 19,
+  "highestRanking": 1,
+  "noAusOpenTitles": 2,
+  "noFrenchOpenTitles": 0,
+  "noWimbledonTitles": 0,
+  "noUSOpenTitles": 1,
+  "noTourFinalsTitles": 1,
+  "noOlympicTitles": 0,
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Jannik_Sinner_%282024_US_Open%29_04_%28cropped%29.jpg/200px-Jannik_Sinner_%282024_US_Open%29_04_%28cropped%29.jpg"
+}
+```
 
 ### 2. WTA players
 
@@ -116,4 +104,4 @@ The script will generate three files in the `output` folder:
 ]
 ```
 
-It's possible that further data manipulation is needed for the web app.
+The web app reads its own copies of these files from `tennisdle/src/assets/db/`.
